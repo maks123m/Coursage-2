@@ -19,7 +19,13 @@ class AuthController extends Controller
         $request->validate([
             'Login' => 'required|unique:users,Login|max:255',
             'Password' => 'required|min:4|confirmed',
+        ], [
+            'Login.unique' => 'Этот логин уже занят.',
+            'Login.max' => 'Логин не должен превышать :max символов.',
+            'Password.min' => 'Пароль должен содержать минимум :min символа.',
+            'Password.confirmed' => 'Пароли не совпадают.',
         ]);
+
 
         $user = User::create([
             'Login' => $request->Login,
@@ -50,9 +56,9 @@ class AuthController extends Controller
             return redirect()->route('home')->with('success', 'Вы успешно вошли!');
         }
 
-        return back()->withErrors([
-            'Login' => 'Неверный логин или пароль.',
-        ]);
+        return back()
+            ->withErrors(['Login' => 'Неверный логин или пароль.'])
+            ->withInput();
     }
 
     public function logout(Request $request)

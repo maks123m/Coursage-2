@@ -7,7 +7,6 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     @vite([
-        'resources/css/app.css',
         'resources/css/auth.css',
         'resources/css/admin.css',
         'resources/css/favourites.css',

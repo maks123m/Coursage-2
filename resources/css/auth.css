@@ -81,6 +81,17 @@
     font-family: Arial, sans-serif; 
 }
 
+.auth-error-text {
+    margin-bottom: 2vh;
+    text-align: center;
+    color: #ff4d4d;
+    font-weight: bold;
+}
+.auth-error-text p {
+    margin: 4px 0;
+}
+
+
 
 @media (max-width: 800px) {
     .auth-title { font-size: 5vw; }
