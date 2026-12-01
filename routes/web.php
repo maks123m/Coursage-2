@@ -93,23 +93,24 @@ Route::get('/group/{id}', function ($id) {
     return view('pages.group', ['group' => $group]);
 })->name('group');
 
-
-
 // Регистрация
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-Route::post('/register', [AuthController::class, 'register']);
+Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:auth');
 
 // Авторизация
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login']);
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:auth');
 
 // Выход
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 //Feedback
-Route::post('/feedback', [FeedbackController::class, 'store'])->middleware('auth')->name('feedback.store');
-
-Route::post('/favorite/toggle', [FavoriteController::class, 'toggle'])->name('favorite.toggle');
+Route::post('/feedback', [FeedbackController::class, 'store'])
+    ->middleware(['auth', 'throttle:10,1'])->name('feedback.store');
+    
+//Favorite
+Route::post('/favorite/toggle', [FavoriteController::class, 'toggle'])
+    ->middleware('throttle:20,1')->name('favorite.toggle');
 
 //Админка
 Route::middleware(['admin'])->group(function () {
@@ -117,12 +118,12 @@ Route::middleware(['admin'])->group(function () {
     Route::get('/admin/instrument/create', [AdminController::class, 'createInstrument'])->name('admin.instrument.create');
     Route::post('/admin/instrument/store', [AdminController::class, 'storeInstrument'])->name('admin.instrument.store');
     Route::delete('/admin/feedback/{id}', [AdminController::class, 'destroyFeedback'])->name('admin.feedback.destroy');
-    //Инструменты
+
     Route::get('/admin/instruments', [AdminController::class, 'instrumentsIndex'])->name('admin.instruments.index');
     Route::get('/admin/instrument/{id}/edit', [AdminController::class, 'editInstrument'])->name('admin.instrument.edit');
     Route::put('/admin/instrument/{id}', [AdminController::class, 'updateInstrument'])->name('admin.instrument.update');
     Route::delete('/admin/instrument/{id}', [AdminController::class, 'destroyInstrument'])->name('admin.instrument.destroy');
-    // Группы
+
     Route::get('/admin/groups', [AdminController::class, 'groupsIndex'])->name('admin.groups.index');
     Route::get('/admin/group/create', [AdminController::class, 'createGroup'])->name('admin.group.create');
     Route::post('/admin/group/store', [AdminController::class, 'storeGroup'])->name('admin.group.store');

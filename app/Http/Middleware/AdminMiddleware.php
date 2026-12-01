@@ -11,10 +11,9 @@ class AdminMiddleware
     public function handle(Request $request, Closure $next): Response
     {
         if (!auth()->check() || auth()->user()->Role_ID != 2) {
-            return redirect()->route('home')->with('error', 'У вас нет доступа к админ-панели.');
+            abort(403, 'Доступ запрещён.');
         }
 
         return $next($request);
     }
 }
-
