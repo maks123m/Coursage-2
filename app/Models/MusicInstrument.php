@@ -26,4 +26,15 @@ class MusicInstrument extends Model
     {
         return $this->belongsTo(\App\Models\InstrumentSound::class, 'Sound_ID', 'Sound_ID');
     }
+
+    public function groups()
+    {
+        return $this->belongsToMany(
+            MusicGroup::class,
+            'group_instruments',
+            'Instrument_ID',
+            'Group_ID'
+        );
+    }
+
 }

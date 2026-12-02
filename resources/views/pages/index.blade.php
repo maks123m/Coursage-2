@@ -4,6 +4,12 @@
 
 @section('content')
 <div class="wrapper">
+    @if (session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
+
     <h2 class="title">Мир музыки - это волшебно!</h2>
 
     <div class="content">

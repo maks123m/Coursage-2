@@ -19,10 +19,10 @@ class FeedbackController extends Controller
             'FIO' => $request->FIO,
             'Instrument_Category' => $request->Instrument_Category,
             'Description' => $request->Description,
-            'User_ID' =>  auth()->id(),
+            'User_ID' => auth()->id(),
         ]);
         
 
-        return redirect()->back()->with('success', 'Спасибо! Ваша заявка отправлена.');
+        return redirect()->back();
     }
 }

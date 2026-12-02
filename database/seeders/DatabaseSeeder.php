@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             MediaGroupSeeder::class,
             MusicGroupSeeder::class,
             MusicInstrumentSeeder::class,
+            GroupInstrumentSeeder::class,
             UserSeeder::class,
         ]);
     }

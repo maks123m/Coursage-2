@@ -16,13 +16,10 @@ class SurveyController extends Controller
             $request->input('q4'),
             $request->input('q5'),
         ];
-
         $scores = array_count_values($answers);
-        arsort($scores);
-        
+        arsort($scores); 
         $winningTagId = array_key_first($scores);
         $recommended = MusicInstrument::where('Tag_ID', $winningTagId)->take(3)->get();
-
         return view('pages.survey', ['recommended' => $recommended]);
     }
 }

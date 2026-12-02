@@ -28,8 +28,14 @@
             {!! nl2br(e($group->Group_composition)) !!}
         </div>
         <div class="band-info-card" id="card-right">
-            Жанр ID: {{ $group->Genre_ID }}
+            @if($group->instruments->isNotEmpty())
+                {{ $group->instruments->pluck('Name')->implode(', ') }}
+            @else
+                Информация об инструментах скоро появится.
+            @endif
         </div>
+
+
     </div>
     <div class="band-about">
         {{ $group->Description }}

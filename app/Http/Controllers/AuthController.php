@@ -26,7 +26,6 @@ class AuthController extends Controller
             'Password.confirmed' => 'Пароли не совпадают.',
         ]);
 
-
         $user = User::create([
             'Login' => $request->Login,
             'Password' => Hash::make($request->Password),

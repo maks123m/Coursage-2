@@ -111,23 +111,18 @@ class AdminController extends Controller
         return redirect()->back()->with('success', 'Заявка удалена.');
     }
 
-    // --- УПРАВЛЕНИЕ ГРУППАМИ ---
-
-    // 1. Список групп
     public function groupsIndex()
     {
         $groups = MusicGroup::orderBy('Group_ID', 'desc')->get();
         return view('admin.groups.index', ['groups' => $groups]);
     }
 
-    // 2. Форма создания группы
     public function createGroup()
     {
-        $genres = \App\Models\Genre::all(); // Достаем жанры
+        $genres = \App\Models\Genre::all();
         return view('admin.groups.create', ['genres' => $genres]);
     }
 
-    // 3. Сохранение новой группы
     public function storeGroup(Request $request)
     {
         $request->validate([
@@ -139,12 +134,10 @@ class AdminController extends Controller
             'Video_File' => 'nullable|mimes:mp4,mov,webm|max:51200',
         ]);
 
-        // Загружаем картинку
         $imageName = time().'.'.$request->Photo->extension();
         $request->Photo->move(public_path('img/groups'), $imageName);
         $imagePath = 'groups/' . $imageName;
 
-        // Загружаем видео, если оно пришло
         $videoPath = null;
         if ($request->hasFile('Video_File')) {
             $videoName = time().'_video.'.$request->Video_File->extension();
@@ -152,13 +145,11 @@ class AdminController extends Controller
             $videoPath = 'videos/' . $videoName;
         }
 
-        // Создаем медиа-запись (одну!)
         $media = \App\Models\MediaGroup::create([
             'Media_file' => $imagePath,
             'Video_File' => $videoPath,
         ]);
 
-        // Создаем группу
         MusicGroup::create([
             'Name' => $request->Name,
             'Description' => $request->Description,
@@ -171,7 +162,7 @@ class AdminController extends Controller
     }
 
 
-    // 4. Форма редактирования группы
+
     public function editGroup($id)
     {
         $group = MusicGroup::findOrFail($id);
@@ -179,7 +170,6 @@ class AdminController extends Controller
         return view('admin.groups.edit', ['group' => $group, 'genres' => $genres]);
     }
 
-    // 5. Сохранение изменений
     public function updateGroup(Request $request, $id)
     {
         $group = MusicGroup::findOrFail($id);
@@ -217,7 +207,6 @@ class AdminController extends Controller
         return redirect()->route('admin.groups.index')->with('success', 'Группа обновлена!');
     }
 
-    // 6. Удаление группы
     public function destroyGroup($id)
     {
         $group = MusicGroup::findOrFail($id);

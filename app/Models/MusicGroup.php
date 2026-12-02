@@ -25,5 +25,14 @@ class MusicGroup extends Model
     {
         return $this->hasMany(Favorite::class, 'Group_ID', 'Group_ID');
     }
+    public function instruments()
+    {
+        return $this->belongsToMany(
+            MusicInstrument::class,
+            'group_instruments',
+            'Group_ID',
+            'Instrument_ID'
+        );
+    }
 }
 
