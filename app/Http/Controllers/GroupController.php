@@ -13,7 +13,7 @@ class GroupController extends Controller
         $query = MusicGroup::query();
 
         if ($request->filled('search')) {
-            $query->where('Name', 'like', '%' . $request->search . '%'); //про лайк помнить
+            $query->where('Name', 'like', '%' . $request->search . '%');
         }
 
         if ($request->filled('genre')) {
@@ -26,11 +26,7 @@ class GroupController extends Controller
         }
 
         $groups = $query->paginate(6)->withQueryString();
-        
-        $favoriteGroupIds = auth()->check()
-            ? Favorite::where('User_ID', auth()->id())->whereNotNull('Group_ID')->pluck('Group_ID')->toArray()
-            : [];
-
+        $favoriteGroupIds = auth()->check() ? Favorite::where('User_ID', auth()->id())->whereNotNull('Group_ID')->pluck('Group_ID')->toArray() : [];
         return view('pages.groups', compact('groups', 'favoriteGroupIds'));
     }
 

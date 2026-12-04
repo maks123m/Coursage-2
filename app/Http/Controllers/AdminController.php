@@ -6,6 +6,10 @@ use Illuminate\Http\Request;
 use App\Models\Feedback;
 use App\Models\MusicInstrument;
 use App\Models\MusicGroup;
+use App\Models\InstrumentSound;
+use App\Models\PhotoInstrument;
+use App\Models\Genre;
+use App\Models\MediaGroup;
 
 class AdminController extends Controller
 {
@@ -17,7 +21,7 @@ class AdminController extends Controller
 
     public function createInstrument()
     {
-        $sounds = \App\Models\InstrumentSound::all(); 
+        $sounds = InstrumentSound::all(); 
         return view('admin.instruments.create', ['sounds' => $sounds]);
     }
 
@@ -36,7 +40,7 @@ class AdminController extends Controller
         $request->Photo->move(public_path('img/instruments'), $imageName);
         $imagePath = 'instruments/' . $imageName;
 
-        $photo = \App\Models\PhotoInstrument::create(['Photo' => $imagePath]);
+        $photo = PhotoInstrument::create(['Photo' => $imagePath]);
 
         $soundId = $request->Sound_ID;
         if ($request->hasFile('Sound_File')) {
@@ -44,7 +48,7 @@ class AdminController extends Controller
             $request->Sound_File->move(public_path('sounds'), $soundName);
             $soundPath = 'sounds/' . $soundName;
 
-            $newSound = \App\Models\InstrumentSound::create(['Sound' => $soundPath]);
+            $newSound = InstrumentSound::create(['Sound' => $soundPath]);
             $soundId = $newSound->Sound_ID; 
         }
 
@@ -69,7 +73,7 @@ class AdminController extends Controller
     public function editInstrument($id)
     {
         $instrument = MusicInstrument::findOrFail($id);
-        $sounds = \App\Models\InstrumentSound::all();
+        $sounds = InstrumentSound::all();
         return view('admin.instruments.edit', ['instrument' => $instrument, 'sounds' => $sounds]);
     }
 
@@ -105,7 +109,7 @@ class AdminController extends Controller
     }
     public function destroyFeedback($id)
     {
-        $feedback = \App\Models\Feedback::findOrFail($id);
+        $feedback = Feedback::findOrFail($id);
         $feedback->delete();
 
         return redirect()->back()->with('success', 'Заявка удалена.');
@@ -119,7 +123,7 @@ class AdminController extends Controller
 
     public function createGroup()
     {
-        $genres = \App\Models\Genre::all();
+        $genres = Genre::all();
         return view('admin.groups.create', ['genres' => $genres]);
     }
 
@@ -145,7 +149,7 @@ class AdminController extends Controller
             $videoPath = 'videos/' . $videoName;
         }
 
-        $media = \App\Models\MediaGroup::create([
+        $media = MediaGroup::create([
             'Media_file' => $imagePath,
             'Video_File' => $videoPath,
         ]);
@@ -161,12 +165,10 @@ class AdminController extends Controller
         return redirect()->route('admin.groups.index')->with('success', 'Группа добавлена!');
     }
 
-
-
     public function editGroup($id)
     {
         $group = MusicGroup::findOrFail($id);
-        $genres = \App\Models\Genre::all();
+        $genres = Genre::all();
         return view('admin.groups.edit', ['group' => $group, 'genres' => $genres]);
     }
 
@@ -195,7 +197,7 @@ class AdminController extends Controller
             if ($media) {
                 $media->update(['Video_File' => 'videos/' . $videoName]);
             } else {
-                $media = \App\Models\MediaGroup::create([
+                $media = MediaGroup::create([
                     'Media_file' => 'groups/default.jpg',
                     'Video_File' => 'videos/' . $videoName,
                 ]);

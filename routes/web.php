@@ -10,36 +10,29 @@ use App\Http\Controllers\InstrumentController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SurveyController;
 
-// Статические страницы и опрос
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/types', [PageController::class, 'typesTools'])->name('typesTools');
 Route::get('/survey', [PageController::class, 'survey'])->name('survey');
 Route::post('/survey', [SurveyController::class, 'result'])->name('survey.result');
 
-// Каталог инструментов
 Route::get('/catalog', [InstrumentController::class, 'index'])->name('catalog');
 Route::get('/tool/{id}', [InstrumentController::class, 'show'])->name('tool');
 
-// Группы
 Route::get('/groups', [GroupController::class, 'index'])->name('groups');
 Route::get('/group/{id}', [GroupController::class, 'show'])->name('group');
 
-// Избранное
 Route::get('/favourites', [FavoriteController::class, 'index'])->middleware('auth')->name('favourites');
 Route::post('/favorite/toggle', [FavoriteController::class, 'toggle'])->middleware('throttle:20,1')->name('favorite.toggle');
 
-// Авторизация и регистрация
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:auth');
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:auth');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// Обратная связь
 Route::post('/feedback', [FeedbackController::class, 'store'])
     ->middleware(['auth', 'throttle:10,1'])->name('feedback.store');
 
-// Админка
 Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('index');
     Route::delete('/feedback/{id}', [AdminController::class, 'destroyFeedback'])->name('feedback.destroy');

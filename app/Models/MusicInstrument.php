@@ -4,6 +4,10 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\InstrumentSound;
+use App\Models\PhotoInstrument;
+use App\Models\Category;
+use App\Models\Tag;
 
 class MusicInstrument extends Model
 {
@@ -18,17 +22,17 @@ class MusicInstrument extends Model
 
     public function sound()
     {
-        return $this->belongsTo(\App\Models\InstrumentSound::class, 'Sound_ID', 'Sound_ID');
+        return $this->belongsTo(InstrumentSound::class, 'Sound_ID', 'Sound_ID');
     }
 
     public function sound2()
     {
-        return $this->belongsTo(\App\Models\InstrumentSound::class, 'Sound_ID_2', 'Sound_ID');
+        return $this->belongsTo(InstrumentSound::class, 'Sound_ID_2', 'Sound_ID');
     }
 
     public function photo()
     {
-        return $this->belongsTo(\App\Models\PhotoInstrument::class, 'Photo_ID', 'Photo_ID');
+        return $this->belongsTo(PhotoInstrument::class, 'Photo_ID', 'Photo_ID');
     }
     public function favorite()
     {
@@ -36,11 +40,11 @@ class MusicInstrument extends Model
     }
     public function category()
     {
-        return $this->belongsTo(\App\Models\Category::class, 'Category_ID', 'Category_ID');
+        return $this->belongsTo(Category::class, 'Category_ID', 'Category_ID');
     }
     public function tag()
     {
-        return $this->belongsTo(\App\Models\Tag::class, 'Tag_ID', 'Tag_ID');
+        return $this->belongsTo(Tag::class, 'Tag_ID', 'Tag_ID');
     }
 
     public function groups()
