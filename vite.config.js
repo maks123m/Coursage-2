@@ -22,6 +22,7 @@ export default defineConfig({
                 'resources/js/feedback.js',
                 'resources/js/favorites.js',
                 'resources/js/types-tools.js',
+                'resources/js/audio-player.js',
                 'resources/js/app.js'],
             refresh: true,
         }),

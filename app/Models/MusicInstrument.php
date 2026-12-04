@@ -11,20 +11,28 @@ class MusicInstrument extends Model
 
     protected $table = 'music_instruments';
     protected $primaryKey = 'Instrument_ID';
-    protected $fillable = ['Sound_ID', 'Photo_ID', 'Tag_ID', 'Category_ID', 'Description', 'Name'];
+    protected $fillable = ['Sound_ID', 'Sound_ID_2', 'Photo_ID', 'Tag_ID', 'Category_ID', 'Description', 'Name'];
     public $timestamps = false;
 
-        public function photo()
+    
+
+    public function sound()
+    {
+        return $this->belongsTo(\App\Models\InstrumentSound::class, 'Sound_ID', 'Sound_ID');
+    }
+
+    public function sound2()
+    {
+        return $this->belongsTo(\App\Models\InstrumentSound::class, 'Sound_ID_2', 'Sound_ID');
+    }
+
+    public function photo()
     {
         return $this->belongsTo(\App\Models\PhotoInstrument::class, 'Photo_ID', 'Photo_ID');
     }
     public function favorite()
     {
         return $this->hasMany(Favorite::class, 'Instrument_ID', 'Instrument_ID');
-    }
-    public function sound()
-    {
-        return $this->belongsTo(\App\Models\InstrumentSound::class, 'Sound_ID', 'Sound_ID');
     }
     public function category()
     {

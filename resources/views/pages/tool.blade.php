@@ -5,6 +5,10 @@
 @push('styles')
     @vite('resources/css/tool.css')
 @endpush
+@push('scripts')
+    @vite('resources/js/audio-player.js')
+@endpush
+
 
 @section('content')
 <div class="back">
@@ -32,15 +36,32 @@
         @endif
 
         <div class="audio-section">
-            @if($instrument->sound)
-                <audio controls style="width: 100%; max-width: 400px; margin: 20px auto; display: block;">
-                    <source src="{{ asset($instrument->sound->Sound) }}" type="audio/mpeg">
-                    Ваш браузер не поддерживает аудио.
-                </audio>
+            @if($instrument->sound || $instrument->sound2)
+                <div class="audio-players-row">
+                    @if($instrument->sound)
+                        <div class="custom-audio-player" data-src="{{ asset($instrument->sound->Sound) }}">
+                            <button type="button" class="audio-play-btn" aria-label="Воспроизвести звук 1">
+                                <img src="{{ asset('img/Nota.png') }}" alt="Play">
+                            </button>
+                            <div class="audio-waveform"></div>
+                        </div>
+                    @endif
+
+                    @if($instrument->sound2)
+                        <div class="custom-audio-player" data-src="{{ asset($instrument->sound2->Sound) }}">
+                            <button type="button" class="audio-play-btn" aria-label="Воспроизвести звук 2">
+                                <img src="{{ asset('img/Nota.png') }}" alt="Play">
+                            </button>
+                            <div class="audio-waveform"></div>
+                        </div>
+                    @endif
+                </div>
             @else
                 <p style="color: #F6F6F6; text-align: center;">Аудио для этого инструмента пока нет.</p>
             @endif
         </div>
+
+
 
         @if($similarInstruments->isNotEmpty())
             <div>
