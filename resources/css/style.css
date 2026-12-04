@@ -1,12 +1,3 @@
-@font-face {
-    font-family: 'Binggrae';
-    src: url('../fonts/Binggrae-Bold.otf') format('opentype');
-}
-
-@font-face {
-    font-family: 'Alatsi';
-    src: url('../fonts/Alatsi-Regular.ttf') format('truetype');
-}
 
 * {
     margin: 0; 
@@ -43,7 +34,7 @@ body {
 }
 .logo-letter, .logo-rest {
     font-size: 2.5em;
-    font-family: 'Alatsi', 'sans-serif';
+    font-family: 'Alatsi', sans-serif;
 }
 .logo-icon {
     width: 3em;
@@ -62,7 +53,7 @@ body {
     border-radius: 5px;
     text-decoration: none;
     font-size: 1em;
-    font-family: 'Binggrae', 'sans-serif';
+    font-family: 'Binggrae', sans-serif;
     display: flex;
     align-items: center;
 }
