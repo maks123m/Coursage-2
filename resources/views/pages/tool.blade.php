@@ -22,7 +22,7 @@
             <div class="category left">
                 {{ $instrument->Name }}
             </div>
-            <img class="instrument-image" src="{{ asset('img/' . ($instrument->photo->Photo ?? 'GUITAR.png')) }}" alt="{{ $instrument->Name }}">
+            <img class="instrument-image" src="{{ asset('img/' . ($instrument->photo->Photo ?? 'instruments/fotonet.jpg')) }}" alt="{{ $instrument->Name }}">
             <div class="category right">
                 Категория: {{ $instrument->category->Category ?? 'Не указана' }}
             </div>
@@ -73,7 +73,7 @@
                         @endphp
                         <div class="tool-card">
                             <a href="{{ route('tool', $similar->Instrument_ID) }}">
-                                <img src="{{ asset('img/' . ($similar->photo->Photo ?? 'GUITAR.png')) }}" alt="{{ $similar->Name }}">
+                                <img src="{{ asset('img/' . ($similar->photo->Photo ?? 'instruments/fotonet.jpg')) }}" alt="{{ $similar->Name }}">
                             </a>
                             <div class="tool-info">
                                 <a href="{{ route('tool', $similar->Instrument_ID) }}" style="text-decoration: none; color: inherit;">
@@ -96,7 +96,3 @@
     </div>
 </div>
 @endsection
-
-@push('scripts')
-    @vite('resources/js/favorites.js')
-@endpush
