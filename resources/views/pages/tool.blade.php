@@ -19,13 +19,9 @@
     <div class="instrument-page">
         <h2 class="instrument-title">{{ $instrument->Name ?? 'Инструмент' }}</h2>
         <div class="instrument-header">
-            <div class="category left">
-                {{ $instrument->Name }}
-            </div>
-            <img class="instrument-image" src="{{ asset('img/' . ($instrument->photo->Photo ?? 'instruments/fotonet.jpg')) }}" alt="{{ $instrument->Name }}">
-            <div class="category right">
-                Категория: {{ $instrument->category->Category ?? 'Не указана' }}
-            </div>
+            <div class="category left"> {{ $instrument->Name }} </div>
+            <img class="instrument-image" src="{{ asset('img/' . ($instrument->photo2->Photo ?? $instrument->photo->Photo ?? 'instruments/fotonet.jpg')) }} "alt="{{ $instrument->Name }}">
+            <div class="category right"> {{ $instrument->category->Category ?? 'Не указана' }} </div>
         </div>
 
 

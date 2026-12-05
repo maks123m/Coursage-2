@@ -15,8 +15,7 @@ class MusicInstrument extends Model
 
     protected $table = 'music_instruments';
     protected $primaryKey = 'Instrument_ID';
-    protected $fillable = ['Sound_ID', 'Sound_ID_2', 'Photo_ID', 'Tag_ID', 'Category_ID', 'Description', 'Name'];
-    public $timestamps = false;
+     protected $fillable = ['Sound_ID', 'Sound_ID_2', 'Photo_ID', 'Photo_ID_2', 'Tag_ID', 'Category_ID', 'Description', 'Name'];
 
     
 
@@ -29,11 +28,16 @@ class MusicInstrument extends Model
     {
         return $this->belongsTo(InstrumentSound::class, 'Sound_ID_2', 'Sound_ID');
     }
-
     public function photo()
     {
-        return $this->belongsTo(PhotoInstrument::class, 'Photo_ID', 'Photo_ID');
+        return $this->belongsTo(\App\Models\PhotoInstrument::class, 'Photo_ID', 'Photo_ID');
     }
+
+    public function photo2()
+    {
+        return $this->belongsTo(\App\Models\PhotoInstrument::class, 'Photo_ID_2', 'Photo_ID');
+    }
+
     public function favorite()
     {
         return $this->hasMany(Favorite::class, 'Instrument_ID', 'Instrument_ID');

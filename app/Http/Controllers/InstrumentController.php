@@ -34,7 +34,8 @@ class InstrumentController extends Controller
 
     public function show($id)
     {
-        $instrument = MusicInstrument::with(['photo', 'sound', 'sound2', 'category'])->findOrFail($id);
+        $instrument = MusicInstrument::with(['photo', 'photo2', 'sound', 'sound2', 'category'])->findOrFail($id);
+
 
 
         $similarInstruments = collect();
