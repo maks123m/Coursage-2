@@ -15,7 +15,6 @@ class GroupController extends Controller
         if ($request->filled('search')) {
             $query->where('Name', 'like', '%' . $request->search . '%');
         }
-
         if ($request->filled('genre')) {
             $genreId = match ($request->genre) {
                 'Рок' => 1,
@@ -29,7 +28,6 @@ class GroupController extends Controller
         $favoriteGroupIds = auth()->check() ? Favorite::where('User_ID', auth()->id())->whereNotNull('Group_ID')->pluck('Group_ID')->toArray() : [];
         return view('pages.groups', compact('groups', 'favoriteGroupIds'));
     }
-
     public function show($id)
     {
         $group = MusicGroup::findOrFail($id);

@@ -107,6 +107,22 @@ class AdminController extends Controller
 
         return redirect()->back()->with('success', 'Инструмент удален.');
     }
+
+    public function approveFeedback($id)
+    {
+        $feedback = Feedback::findOrFail($id);
+        $feedback->update(['Status' => 'approved']);
+        return redirect()->back()->with('success', 'Заявка одобрена');
+    }
+
+    public function rejectFeedback($id)
+    {
+        $feedback = Feedback::findOrFail($id);
+        $feedback->update(['Status' => 'rejected']);
+        return redirect()->back()->with('success', 'Заявка отклонена');
+    }
+
+
     public function destroyFeedback($id)
     {
         $feedback = Feedback::findOrFail($id);
@@ -192,7 +208,6 @@ class AdminController extends Controller
         if ($request->hasFile('Video_File')) {
             $videoName = time().'_video.'.$request->Video_File->extension();
             $request->Video_File->move(public_path('videos'), $videoName);
-
             $media = $group->media;
             if ($media) {
                 $media->update(['Video_File' => 'videos/' . $videoName]);
@@ -204,8 +219,6 @@ class AdminController extends Controller
                 $group->update(['Media_group_ID' => $media->Media_group_ID]);
             }
         }
-
-
         return redirect()->route('admin.groups.index')->with('success', 'Группа обновлена!');
     }
 
@@ -213,7 +226,6 @@ class AdminController extends Controller
     {
         $group = MusicGroup::findOrFail($id);
         $group->delete();
-
         return redirect()->back()->with('success', 'Группа удалена.');
     }
 }

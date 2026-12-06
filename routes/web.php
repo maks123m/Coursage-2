@@ -35,6 +35,8 @@ Route::post('/feedback', [FeedbackController::class, 'store'])
 
 Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('index');
+    Route::patch('/feedback/{id}/approve', [AdminController::class, 'approveFeedback'])->name('feedback.approve');
+    Route::patch('/feedback/{id}/reject', [AdminController::class, 'rejectFeedback'])->name('feedback.reject');   
     Route::delete('/feedback/{id}', [AdminController::class, 'destroyFeedback'])->name('feedback.destroy');
 
     Route::get('/instruments', [AdminController::class, 'instrumentsIndex'])->name('instruments.index');

@@ -13,42 +13,22 @@ class FavoriteController extends Controller
     {
         $userId = auth()->id();
         $filter = $request->get('filter', 'all');
-
         if (!in_array($filter, ['all', 'groups', 'instruments'])) {
             $filter = 'all';
         }
-
         $favoriteGroups = collect();
         $favoriteInstruments = collect();
 
-        $groupIds = Favorite::where('User_ID', $userId)
-            ->whereNotNull('Group_ID')
-            ->pluck('Group_ID');
-
-        $instrumentIds = Favorite::where('User_ID', $userId)
-            ->whereNotNull('Instrument_ID')
-            ->pluck('Instrument_ID');
-
+        $groupIds = Favorite::where('User_ID', $userId)->whereNotNull('Group_ID')->pluck('Group_ID');
+        $instrumentIds = Favorite::where('User_ID', $userId)->whereNotNull('Instrument_ID')->pluck('Instrument_ID');
         if ($filter === 'all') {
-            $favoriteGroups = MusicGroup::with('media')
-                ->whereIn('Group_ID', $groupIds)
-                ->get();
-
-            $favoriteInstruments = MusicInstrument::with('photo')
-                ->whereIn('Instrument_ID', $instrumentIds)
-                ->get();
+            $favoriteGroups = MusicGroup::with('media')->whereIn('Group_ID', $groupIds)->get();
+            $favoriteInstruments = MusicInstrument::with('photo')->whereIn('Instrument_ID', $instrumentIds)->get();
         } elseif ($filter === 'groups') {
-            $favoriteGroups = MusicGroup::with('media')
-                ->whereIn('Group_ID', $groupIds)
-                ->paginate(6)
-                ->withQueryString();
+            $favoriteGroups = MusicGroup::with('media')->whereIn('Group_ID', $groupIds)->paginate(6)->withQueryString();
         } elseif ($filter === 'instruments') {
-            $favoriteInstruments = MusicInstrument::with('photo')
-                ->whereIn('Instrument_ID', $instrumentIds)
-                ->paginate(6)
-                ->withQueryString();
+            $favoriteInstruments = MusicInstrument::with('photo')->whereIn('Instrument_ID', $instrumentIds)->paginate(6)->withQueryString();
         }
-
         return view('pages.favourites', compact('favoriteGroups', 'favoriteInstruments', 'filter'));
     }
 
@@ -73,7 +53,7 @@ class FavoriteController extends Controller
         } else {
             $query->where('Instrument_ID', $id);
         }
-
+        
         $favorite = $query->first();
 
         if ($favorite) {

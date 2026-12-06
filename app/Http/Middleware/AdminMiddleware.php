@@ -13,7 +13,6 @@ class AdminMiddleware
         if (!auth()->check() || auth()->user()->Role_ID != 2) {
             abort(403, 'Доступ запрещён.');
         }
-
         return $next($request);
     }
 }

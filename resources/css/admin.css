@@ -78,6 +78,26 @@
     font-family: 'Binggrae';
     font-size: 0.9vw;
 }
+.btn-approve {
+    background: #4dff5f;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Binggrae';
+    font-size: 0.9vw;
+}
+.btn-reject {
+    background: #ffb84d;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Binggrae';
+    font-size: 0.9vw;
+}
 
 .admin-form {
     background: #323232;

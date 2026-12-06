@@ -15,12 +15,26 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         $request->validate([
-            'Login' => 'required|unique:users,Login|max:255',
-            'Password' => 'required|min:4|confirmed',
+            'Login' => [
+                'required',
+                'unique:users,Login',
+                'max:255',
+                'regex:/^[a-zA-Z]+$/',
+            ],
+            'Password' => [
+                'required',
+                'min:8',
+                'regex:/^[a-zA-Z0-9]+$/',
+                'confirmed',
+            ],
         ], [
+            'Login.required' => 'Введите логин.',
             'Login.unique' => 'Этот логин уже занят.',
             'Login.max' => 'Логин не должен превышать :max символов.',
-            'Password.min' => 'Пароль должен содержать минимум :min символа.',
+            'Login.regex' => 'Логин должен содержать только английские буквы.',
+            'Password.required' => 'Введите пароль.',
+            'Password.min' => 'Пароль должен содержать минимум :min символов.',
+            'Password.regex' => 'Пароль должен содержать только английские буквы и цифры.',
             'Password.confirmed' => 'Пароли не совпадают.',
         ]);
 
@@ -32,7 +46,6 @@ class AuthController extends Controller
         ]);
 
         Auth::login($user);
-
         return redirect()->route('home')->with('success', 'Вы успешно зарегистрированы!');
     }
 
@@ -47,15 +60,11 @@ class AuthController extends Controller
             'Login' => 'required',
             'Password' => 'required',
         ]);
-
         if (Auth::attempt(['Login' => $credentials['Login'], 'password' => $credentials['Password']])) {
             $request->session()->regenerate();
             return redirect()->route('home')->with('success', 'Вы успешно вошли!');
         }
-
-        return back()
-            ->withErrors(['Login' => 'Неверный логин или пароль.'])
-            ->withInput();
+        return back()->withErrors(['Login' => 'Неверный логин или пароль.'])->withInput();
     }
 
     public function logout(Request $request)

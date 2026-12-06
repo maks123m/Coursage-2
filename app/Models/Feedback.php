@@ -8,6 +8,6 @@ class Feedback extends Model
 {
     protected $table = 'feedback';
     protected $primaryKey = 'Feedback_ID';
-    protected $fillable = ['User_ID', 'Category_ID', 'FIO', 'Description', 'Instrument_Category'];
+    protected $fillable = ['User_ID', 'Category_ID', 'FIO', 'Description', 'Instrument_Category', 'Status'];
     public $timestamps = false;
 }
