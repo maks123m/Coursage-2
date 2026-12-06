@@ -1,5 +1,4 @@
 @extends('layouts.app')
-
 @section('title', 'SoundCrafted — Струнные инструменты')
 
 @section('content')

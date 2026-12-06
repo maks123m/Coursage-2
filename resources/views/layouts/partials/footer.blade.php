@@ -17,15 +17,15 @@
                 <div class="social-title">Наши социальные сети</div>
                 <div class="social-row">
                     <div class="social-circle"><img src="{{ asset('img/tg.png') }}" alt="Telegram"></div>
-                    <span>Telegram</span>
+                    <a href="https://web.telegram.org/" style="text-decoration:none; color:white">Telegram</a>
                 </div>
                 <div class="social-row">
                     <div class="social-circle"><img src="{{ asset('img/vk.png') }}" alt="VK"></div>
-                    <span>VK</span>
+                    <a href="https://vk.ru/feed" style="text-decoration:none; color:white">VK</a>
                 </div>
                 <div class="social-row">
                     <div class="social-circle"><img src="{{ asset('img/youtube.png') }}" alt="YouTube"></div>
-                    <span>YouTube</span>
+                    <a href="https://youtube.com/" style="text-decoration:none; color:white">YouTube</a>
                 </div>
             </div>
             <div class="mail-block">
