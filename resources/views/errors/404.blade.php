@@ -1,11 +1,8 @@
 @extends('layouts.app')
-
-@section('title', '404 — Страница не найдена')
-
+@section('title', 'SoundCrafted — Страница не найдена')
 @push('styles')
     @vite('resources/css/mistake.css')
 @endpush
-
 @section('content')
 <div class="error-wrapper">
     <div class="error-block">

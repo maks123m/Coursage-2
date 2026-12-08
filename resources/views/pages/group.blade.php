@@ -1,7 +1,5 @@
 @extends('layouts.app')
-
 @section('title', $group->Name)
-
 @push('styles')
     @vite('resources/css/musicGroup.css')
 @endpush
@@ -10,7 +8,6 @@
 <div class="back">
     <a href="{{ route('groups') }}" class="back-btn">Вернуться</a>
 </div>
-
 <section class="band-section">
     <h1 class="band-title">{{ $group->Name }}</h1>
     <div class="band-image-wrapper" style="position: relative; width: 70%; margin: 0 auto; border: 3px solid #FFA600; border-radius: 20px; overflow: hidden;">
@@ -34,11 +31,8 @@
                 Информация об инструментах скоро появится.
             @endif
         </div>
-
-
     </div>
-    <div class="band-about">
-        {{ $group->Description }}
-    </div>
+    
+    <div class="band-about">{{ $group->Description }}</div>
 </section>
 @endsection

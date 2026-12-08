@@ -1,11 +1,8 @@
 @extends('layouts.app')
-
 @section('title', 'SoundCrafted — Слишком много попыток')
-
 @push('styles')
     @vite('resources/css/mistake.css')
 @endpush
-
 @section('content')
 <div class="error-wrapper">
     <div class="error-block">

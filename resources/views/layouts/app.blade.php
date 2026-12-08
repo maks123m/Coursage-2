@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'SoundCrafted')</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
-
         @vite([
             'resources/css/app.css',
             'resources/css/auth.css',
@@ -26,22 +25,15 @@
             'resources/js/types-tools.js',
             'resources/js/app.js'
         ])
-
-    
     @stack('styles')
 </head>
 <body>
-
     @include('layouts.partials.header')
-
     <main>
-
         @yield('content')
     </main>
-
     @include('layouts.partials.footer')
     
     @stack('scripts')
-    
 </body>
 </html>

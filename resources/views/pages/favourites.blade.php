@@ -1,7 +1,5 @@
 @extends('layouts.app')
-
 @section('title', 'SoundCrafted — Понравившееся')
-
 @push('styles')
     @vite('resources/css/favourites.css')
 @endpush

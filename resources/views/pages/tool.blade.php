@@ -1,7 +1,5 @@
 @extends('layouts.app')
-
 @section('title', $instrument->Name ?? 'Инструмент')
-
 @push('styles')
     @vite('resources/css/tool.css')
 @endpush
@@ -9,12 +7,10 @@
     @vite('resources/js/audio-player.js')
 @endpush
 
-
 @section('content')
 <div class="back">
     <a href="{{ route('catalog') }}" class="back-btn">Вернуться</a>
 </div>
-
 <div class="wrapper">
     <div class="instrument-page">
         <h2 class="instrument-title">{{ $instrument->Name ?? 'Инструмент' }}</h2>
@@ -23,7 +19,6 @@
             <img class="instrument-image" src="{{ asset('img/' . ($instrument->photo2->Photo ?? $instrument->photo->Photo ?? 'instruments/fotonet.jpg')) }} "alt="{{ $instrument->Name }}">
             <div class="category right"> {{ $instrument->category->Category ?? 'Не указана' }} </div>
         </div>
-
 
         @if($instrument->Description)
             <p style="color: #F6F6F6; text-align: center; max-width: 650px; margin: 20px auto 0; font-size: 18px; line-height: 1.5;">
@@ -57,8 +52,6 @@
             @endif
         </div>
 
-
-
         @if($similarInstruments->isNotEmpty())
             <div>
                 <h3 class="section-title">Похожие инструменты</h3>
@@ -75,13 +68,8 @@
                                 <a href="{{ route('tool', $similar->Instrument_ID) }}" style="text-decoration: none; color: inherit;">
                                     <span>{{ $similar->Name }}</span>
                                 </a>
-                                <button type="button"
-                                        class="heart-btn"
-                                        data-id="{{ $similar->Instrument_ID }}"
-                                        data-type="instrument">
-                                    <img class="heart"
-                                         src="{{ asset($isFavorite ? 'img/heart_filled.png' : 'img/heart.png') }}"
-                                         alt="В избранное">
+                                <button type="button"class="heart-btn"data-id="{{ $similar->Instrument_ID }}"data-type="instrument">
+                                    <img class="heart"src="{{ asset($isFavorite ? 'img/heart_filled.png' : 'img/heart.png') }}"alt="В избранное">
                                 </button>
                             </div>
                         </div>

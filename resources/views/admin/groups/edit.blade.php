@@ -1,7 +1,5 @@
 @extends('layouts.app')
-
 @section('title', 'Редактировать группу')
-
 @push('styles')
     @vite('resources/css/admin.css')
 @endpush
@@ -9,11 +7,9 @@
 @section('content')
 <div class="admin-wrapper">
     <h1 class="admin-title">Редактировать: {{ $group->Name }}</h1>
-    
     <form action="{{ route('admin.group.update', $group->Group_ID) }}" method="POST" class="admin-form">
         @csrf
         @method('PUT')
-        
         <label>Название</label>
         <input type="text" name="Name" value="{{ $group->Name }}" required>
 
@@ -32,7 +28,6 @@
 
         <label>Новое видео (mp4, необязательно)</label>
         <input type="file" name="Video_File" accept="video/mp4">        
-
         <button type="submit">Обновить</button>
     </form>
 </div>

@@ -1,21 +1,15 @@
 @extends('layouts.app')
-
 @section('title', 'SoundCrafted — Подбор инструмента')
-
 @push('styles')
     @vite('resources/css/survey.css')
     @vite('resources/css/toolsMain.css')
 @endpush
-
 @section('content')
 <div class="survey-wrapper">
-    
     @if(!isset($recommended))
         <h1 class="survey-title">Давайте узнаем, какой инструмент вам подойдет!</h1>
-        
         <form action="{{ route('survey.result') }}" method="POST" class="survey-form">
             @csrf
-            
             <div class="survey-question">
                 <p>1. Какая музыка вам больше нравится?</p>
                 <label class="survey-option"><input type="radio" name="q1" value="3" required> Классика и акустика</label>
@@ -55,10 +49,8 @@
                 <label class="survey-option"><input type="radio" name="q5" value="5" required> Барабаны</label>
                 <label class="survey-option"><input type="radio" name="q5" value="6" required> Пианино</label>
             </div>
-
             <button type="submit" class="survey-submit">Узнать результат</button>
         </form>
-
     @else
         <div class="survey-results">
             <h1 class="survey-title">Мы подобрали для вас инструменты!</h1>
@@ -79,7 +71,6 @@
             @else
                 <p class="survey-option">К сожалению, мы не нашли подходящих инструментов. Попробуйте еще раз!</p>
             @endif
-            
             <div style="margin-top: 50px;">
                 <a href="{{ route('survey') }}" class="survey-option" style="color: #FFA600; text-decoration: underline;">Пройти опрос заново</a>
             </div>

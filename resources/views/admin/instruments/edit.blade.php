@@ -1,7 +1,5 @@
 @extends('layouts.app')
-
 @section('title', 'Редактировать инструмент')
-
 @push('styles')
     @vite('resources/css/admin.css')
 @endpush
@@ -9,11 +7,9 @@
 @section('content')
 <div class="admin-wrapper">
     <h1 class="admin-title">Редактировать: {{ $instrument->Name }}</h1>
-    
     <form action="{{ route('admin.instrument.update', $instrument->Instrument_ID) }}" method="POST" class="admin-form">
         @csrf
         @method('PUT')
-        
         <label>Название</label>
         <input type="text" name="Name" value="{{ $instrument->Name }}" required>
 
@@ -43,7 +39,6 @@
                 <option value="{{ $sound->Sound_ID }}" {{ $instrument->Sound_ID == $sound->Sound_ID ? 'selected' : '' }}>{{ $sound->Sound }}</option>
             @endforeach
         </select>
-
         <button type="submit">Обновить</button>
     </form>
 </div>

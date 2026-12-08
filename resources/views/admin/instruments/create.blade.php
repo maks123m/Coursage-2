@@ -1,7 +1,5 @@
 @extends('layouts.app')
-
 @section('title', 'Добавить инструмент')
-
 @push('styles')
     @vite('resources/css/admin.css')
 @endpush
@@ -9,10 +7,8 @@
 @section('content')
 <div class="admin-wrapper">
     <h1 class="admin-title">Добавить новый инструмент</h1>
-    
     <form action="{{ route('admin.instrument.store') }}" method="POST" enctype="multipart/form-data" class="admin-form">
         @csrf
-        
         <label>Название</label>
         <input type="text" name="Name" required>
 
@@ -48,7 +44,6 @@
 
         <label>Или загрузите свой звук (mp3)</label>
         <input type="file" name="Sound_File" accept="audio/mpeg">
-
         <button type="submit">Сохранить</button>
     </form>
 </div>

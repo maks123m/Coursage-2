@@ -1,5 +1,4 @@
 @extends('layouts.app')
-
 @section('title', 'SoundCrafted — Главная')
 
 @section('content')
@@ -9,9 +8,7 @@
             {{ session('success') }}
         </div>
     @endif
-
     <h2 class="title">Мир музыки - это волшебно!</h2>
-
     <div class="content">
         <div class="cards">
             <div class="card">
@@ -34,7 +31,6 @@
             </div>
         </div>
     </div>
-
     <section class="about-section">
         <h2 class="about-title">О нас</h2>
         <div class="about-card">

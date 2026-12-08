@@ -1,6 +1,5 @@
 @extends('layouts.app')
 @section('title', 'SoundCrafted — Струнные инструменты')
-
 @section('content')
 @push('styles')
     @vite('resources/css/toolsMain.css')
@@ -17,12 +16,9 @@
 <div id="feedbackModal" class="modal-overlay">
     <div class="modal-content">
         <span id="closeFeedbackModal" class="modal-close">&times;</span>
-        
         <h2 class="modal-title">Знаешь инструмент которого у нас нет?<br>Напиши нам, мы добавим!</h2>
-        
         <form action="{{ route('feedback.store') }}" method="POST" class="modal-form">
             @csrf
-            
             <label>ФИО</label>
             <input type="text" name="FIO" required>
             
@@ -31,22 +27,16 @@
             
             <label>Описание</label>
             <textarea name="Description" rows="4" required></textarea>
-            
             <button type="submit" class="modal-submit">Отправить</button>
         </form>
     </div>
 </div>
 <div class="wrapper">
     <section class="about-section">
-        <h2 class="about-title">
-            {{ $category->Category ?? 'Все инструменты' }}
-        </h2>
+        <h2 class="about-title">{{ $category->Category ?? 'Все инструменты' }}</h2>
         <div class="about-card">
-            <p>
-                {{ $category->Description ?? 'Выберите интересующий вас вид инструментов или воспользуйтесь поиском.' }}
-            </p>
+            <p>{{ $category->Description ?? 'Выберите интересующий вас вид инструментов или воспользуйтесь поиском.' }}</p>
         </div>
-                
         <div class="tools-search">
             <form action="{{ route('catalog') }}" method="GET">
                 <input type="text" name="search" placeholder="Поиск..." value="{{ request('search') }}">

@@ -1,6 +1,5 @@
 document.addEventListener('DOMContentLoaded', function() {
     const hearts = document.querySelectorAll('.heart-btn');
-
     hearts.forEach(heart => {
         heart.addEventListener('click', function(e) {
             e.preventDefault();

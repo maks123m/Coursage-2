@@ -1,7 +1,5 @@
 @extends('layouts.app')
-
 @section('title', 'SoundCrafted — Музыкальные группы')
-
 @section('content')
 @push('scripts')
     @vite('resources/js/feedback.js')
@@ -18,12 +16,9 @@
 <div id="feedbackModal" class="modal-overlay">
     <div class="modal-content">
         <span id="closeFeedbackModal" class="modal-close">&times;</span>
-        
         <h2 class="modal-title">Знаешь инструмент которого у нас нет?<br>Напиши нам, мы добавим!</h2>
-        
         <form action="{{ route('feedback.store') }}" method="POST" class="modal-form">
             @csrf
-            
             <label>ФИО</label>
             <input type="text" name="FIO" required>
             
@@ -32,7 +27,6 @@
             
             <label>Описание</label>
             <textarea name="Description" rows="4" required></textarea>
-            
             <button type="submit" class="modal-submit">Отправить</button>
         </form>
     </div>
@@ -42,26 +36,20 @@
     <div class="groups-header">
         <h1 class="groups-title">Музыкальные группы</h1>
         <div class="groups-controls">
-            
-
             <div class="groups-filters">
                 <a href="{{ route('groups') }}" class="filter-btn {{ request('genre') == '' ? 'active' : '' }}">Все</a>
                 <a href="{{ route('groups', ['genre' => 'Рок']) }}" class="filter-btn {{ request('genre') == 'Рок' ? 'active' : '' }}">Рок</a>
                 <a href="{{ route('groups', ['genre' => 'Поп']) }}" class="filter-btn {{ request('genre') == 'Поп' ? 'active' : '' }}">Поп</a>
-
             </div>
-
             <form action="{{ route('groups') }}" method="GET" class="groups-search" style="display: flex; align-items: center; position: relative;">
                 <input type="text" name="search" placeholder="Поиск..." value="{{ request('search') }}">
                 <button type="submit" style="background: none; border: none; padding: 0; position: absolute; right: 10px; cursor: pointer;">
                     <img class="search-icon" src="{{ asset('img/search.png') }}" style="width: 20px;">
                 </button>
             </form>
-
         </div>
     </div>
 
-    
     <section class="groups-grid">
     @foreach($groups as $group)
         <div class="group-card">
@@ -81,7 +69,6 @@
         </div>
     @endforeach
     </section>
-
     <div class="pagination">
         @for ($i = 1; $i <= $groups->lastPage(); $i++)
             @if ($i == $groups->currentPage())
@@ -92,5 +79,4 @@
         @endfor
     </div>
 </div>
-
 @endsection

@@ -1,15 +1,9 @@
 <?php
-
 namespace Database\Seeders;
-
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 class InstrumentSoundSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         DB::table('instrument_sounds')->insert([
@@ -22,6 +16,5 @@ class InstrumentSoundSeeder extends Seeder
             ['Sound_ID' => 7, 'Sound' => 'sounds/Electroguitar1.mp3'],
             ['Sound_ID' => 8, 'Sound' => 'sounds/Electroguitar2.mp3'],
         ]);
-
     }
 }

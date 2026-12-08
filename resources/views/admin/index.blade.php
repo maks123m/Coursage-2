@@ -1,7 +1,5 @@
 @extends('layouts.app')
-
 @section('title', 'Админ-панель')
-
 @push('styles')
     @vite('resources/css/admin.css')
 @endpush
@@ -9,7 +7,6 @@
 @section('content')
 <div class="admin-wrapper">
     <h1 class="admin-title">Панель администратора</h1>
-    
     <div class="admin-nav">
         <a href="{{ route('admin.index') }}" class="active">Заявки</a>
         <a href="{{ route('admin.instruments.index') }}" class="inactive">Инструменты</a>
@@ -79,6 +76,5 @@
             </table>
         @endif
     </div>
-
 </div>
 @endsection

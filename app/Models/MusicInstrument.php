@@ -13,6 +13,7 @@ class MusicInstrument extends Model
 
     protected $table = 'music_instruments';
     protected $primaryKey = 'Instrument_ID';
+    public $timestamps = false;
      protected $fillable = ['Sound_ID', 'Sound_ID_2', 'Photo_ID', 'Photo_ID_2', 'Tag_ID', 'Category_ID', 'Description', 'Name'];
     public function sound()
     {

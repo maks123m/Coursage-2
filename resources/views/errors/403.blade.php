@@ -1,7 +1,5 @@
 @extends('layouts.app')
-
 @section('title', 'SoundCrafted — Доступ запрещён')
-
 @push('styles')
     @vite('resources/css/mistake.css')
 @endpush

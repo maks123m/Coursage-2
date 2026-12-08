@@ -1,7 +1,5 @@
 @extends('layouts.app')
-
 @section('title', 'Добавить группу')
-
 @push('styles')
     @vite('resources/css/admin.css')
 @endpush
@@ -9,10 +7,8 @@
 @section('content')
 <div class="admin-wrapper">
     <h1 class="admin-title">Добавить новую группу</h1>
-    
     <form action="{{ route('admin.group.store') }}" method="POST" enctype="multipart/form-data" class="admin-form">
         @csrf
-        
         <label>Название</label>
         <input type="text" name="Name" required>
 
@@ -32,10 +28,8 @@
         <label>Фотография группы</label>
         <input type="file" name="Photo" required>
 
-        
         <label>Видео (необязательно, mp4)</label>
         <input type="file" name="Video_File" accept="video/mp4">
-
         <button type="submit">Сохранить</button>
     </form>
 </div>
